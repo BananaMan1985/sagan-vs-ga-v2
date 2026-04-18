@@ -5,56 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Growth Assistant vs Sagan — Stop Paying a 73% Markup on Your Global Talent</title>
   <meta name="description" content="Growth Assistant charges you $3,000/mo but pays your assistant just $800. With Sagan, you hire directly — no middleman forever tax. See the real numbers.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --zinc-950: #09090b;
-      --zinc-900: #18181b;
-      --zinc-800: #27272a;
-      --zinc-700: #3f3f46;
-      --zinc-600: #52525b;
-      --zinc-500: #71717a;
-      --zinc-400: #a1a1aa;
-      --zinc-300: #d4d4d8;
-      --zinc-200: #e4e4e7;
-      --zinc-100: #f4f4f5;
-      --zinc-50: #fafafa;
-      --white: #ffffff;
-      --accent: #059669;
-      --accent-light: #d1fae5;
-      --accent-dark: #064e3b;
-      --accent-muted: #047857;
-      --danger: #dc2626;
-      --danger-light: #fef2f2;
-      --danger-dark: #991b1b;
-      --danger-muted: #b91c1c;
-      --surface: #f9fafb;
-      --radius-sm: 8px;
-      --radius: 16px;
-      --radius-lg: 2rem;
-      --radius-xl: 2.5rem;
-      --shadow-diffuse: 0 20px 40px -15px rgba(0,0,0,0.05);
-      --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04);
-      --shadow-elevated: 0 4px 16px rgba(0,0,0,0.06), 0 24px 48px rgba(0,0,0,0.06);
-      --transition-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      /* Sagan palette mapped into the existing scale */
+      --zinc-950: #06282B;
+      --zinc-900: #093A3E;
+      --zinc-800: #093A3E;
+      --zinc-700: #06282B;
+      --zinc-600: #4A6B6B;
+      --zinc-500: #4A6B6B;
+      --zinc-400: #9E978E;
+      --zinc-300: #B7B1A8;
+      --zinc-200: #DBD7D1;
+      --zinc-100: #EDE9E5;
+      --zinc-50:  #F5F2ED;
+      --white:    #ffffff;
+
+      /* Sagan-side (advantage) */
+      --accent:        #2197FF;
+      --accent-light:  rgba(33, 151, 255, 0.08);
+      --accent-dark:   #093A3E;
+      --accent-muted:  #2197FF;
+
+      /* Competitor-side (warning) */
+      --danger:        #611F2C;
+      --danger-light:  rgba(255, 116, 85, 0.10);
+      --danger-dark:   #611F2C;
+      --danger-muted:  #611F2C;
+
+      /* Brand tokens */
+      --glacier:       #093A3E;
+      --dark-glacier:  #06282B;
+      --glacier-muted: #4A6B6B;
+      --cream:         #F5F2ED;
+      --cream-deep:    #EDE9E5;
+      --dandelion:     #F5B800;
+      --hairline:      rgba(9, 58, 62, 0.10);
+      --hairline-soft: rgba(9, 58, 62, 0.06);
+
+      --surface:     #EDE9E5;
+      --radius-sm:   10px;
+      --radius:      16px;
+      --radius-lg:   24px;
+      --radius-xl:   40px;
+
+      --shadow-diffuse:  0 20px 40px -15px rgba(9, 58, 62, 0.06);
+      --shadow-card:     0 1px 2px rgba(9, 58, 62, 0.04);
+      --shadow-elevated: 0 20px 44px -28px rgba(9, 58, 62, 0.22);
+      --transition-spring: cubic-bezier(0.5, 0, 0, 1);
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--zinc-800);
-      background: var(--white);
-      line-height: 1.6;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: var(--glacier);
+      background: var(--cream);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    .mono { font-family: 'JetBrains Mono', monospace; }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'PP Mori', 'Space Grotesk', system-ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--glacier);
+    }
+    h1 { letter-spacing: -0.035em; line-height: 1.02; }
+
+    .mono { font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-feature-settings: "tnum"; letter-spacing: 0; }
 
     /* -- ANIMATIONS -- */
     .reveal {
@@ -105,10 +132,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255,255,255,0.85);
+      background: rgba(245, 242, 237, 0.78);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid var(--zinc-200);
+      border-bottom: 1px solid var(--hairline-soft);
     }
     .nav-inner {
       max-width: 1200px;
@@ -164,7 +191,7 @@
       right: -10%;
       width: 700px;
       height: 700px;
-      background: radial-gradient(circle, rgba(5,150,105,0.06) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(33,151,255,0.06) 0%, transparent 70%);
       pointer-events: none;
     }
     .hero-content { padding-left: max(24px, calc((100vw - 1200px) / 2 + 24px)); }
@@ -174,7 +201,7 @@
       gap: 8px;
       padding: 6px 14px;
       background: var(--danger-light);
-      border: 1px solid #fecaca;
+      border: 1px solid rgba(255, 116, 85, 0.22);
       border-radius: 100px;
       font-size: 0.72rem;
       font-weight: 700;
@@ -200,7 +227,7 @@
     }
     .hero h1 {
       font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-      font-weight: 900;
+      font-weight: 700;
       line-height: 1.05;
       letter-spacing: -0.045em;
       color: var(--zinc-950);
@@ -232,13 +259,13 @@
       gap: 10px;
       background: var(--zinc-950);
       color: var(--white);
-      padding: 16px 36px;
+      padding: 16px 34px;
       border-radius: 100px;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.95rem;
       letter-spacing: -0.01em;
-      transition: all 0.3s var(--transition-spring);
+      transition: all 0.6s cubic-bezier(0.5, 0, 0, 1);
       border: 1px solid var(--zinc-950);
     }
     .btn-primary:hover {
@@ -263,7 +290,7 @@
       margin-top: 20px;
     }
     .hero-trust-stars {
-      color: #f59e0b;
+      color: #F5B800;
       font-size: 0.85rem;
       letter-spacing: 1px;
     }
@@ -299,16 +326,16 @@
       transition: all 0.4s var(--transition-spring);
     }
     .hero-stat-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-elevated);
     }
     .hero-stat-card.danger-card {
-      border-color: #fecaca;
-      background: linear-gradient(135deg, var(--white), #fff5f5);
+      border-color: rgba(255, 116, 85, 0.22);
+      background: linear-gradient(135deg, var(--white), rgba(255, 116, 85, 0.10));
     }
     .hero-stat-card.success-card {
-      border-color: #a7f3d0;
-      background: linear-gradient(135deg, var(--white), #f0fdf4);
+      border-color: rgba(33, 151, 255, 0.22);
+      background: linear-gradient(135deg, var(--white), rgba(33, 151, 255, 0.08));
     }
     .hero-stat-label {
       font-size: 0.68rem;
@@ -319,12 +346,13 @@
       margin-bottom: 10px;
     }
     .hero-stat-number {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
+      font-weight: 400;
+      letter-spacing: -0.02em;
       line-height: 1;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      font-feature-settings: "tnum";
     }
     .danger-card .hero-stat-number { color: var(--danger); }
     .success-card .hero-stat-number { color: var(--accent); }
@@ -372,7 +400,7 @@
       white-space: nowrap;
     }
     .ticker-item .num {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       color: var(--zinc-200);
       font-weight: 800;
     }
@@ -389,7 +417,7 @@
     }
     .section-title {
       font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-      font-weight: 800;
+      font-weight: 600;
       letter-spacing: -0.04em;
       line-height: 1.1;
       color: var(--zinc-950);
@@ -413,7 +441,7 @@
       gap: 48px;
       align-items: center;
     }
-    .paygap .section-label { color: #6ee7b7; }
+    .paygap .section-label { color: #2197FF; }
     .paygap .section-title { color: var(--white); }
     .paygap .section-subtitle { color: var(--zinc-400); }
     .paygap-visual {
@@ -429,12 +457,12 @@
       justify-content: space-between;
     }
     .pay-bar.ga-bar {
-      background: rgba(220,38,38,0.1);
-      border: 1px solid rgba(220,38,38,0.2);
+      background: rgba(166,58,58,0.1);
+      border: 1px solid rgba(166,58,58,0.2);
     }
     .pay-bar.sagan-bar {
-      background: rgba(5,150,105,0.1);
-      border: 1px solid rgba(5,150,105,0.2);
+      background: rgba(33,151,255,0.1);
+      border: 1px solid rgba(33,151,255,0.2);
     }
     .pay-bar-label {
       font-size: 0.82rem;
@@ -449,13 +477,13 @@
       margin-top: 2px;
     }
     .pay-bar-amount {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       font-weight: 800;
       font-size: 1.4rem;
       letter-spacing: -0.03em;
     }
-    .ga-bar .pay-bar-amount { color: #f87171; }
-    .sagan-bar .pay-bar-amount { color: #6ee7b7; }
+    .ga-bar .pay-bar-amount { color: #FF7455; }
+    .sagan-bar .pay-bar-amount { color: #2197FF; }
     .pay-bar-track {
       margin-top: 20px;
       display: grid;
@@ -468,21 +496,21 @@
       text-align: center;
     }
     .pay-bar-segment.talent-seg {
-      background: rgba(220,38,38,0.08);
-      border: 1px solid rgba(220,38,38,0.15);
+      background: rgba(166,58,58,0.08);
+      border: 1px solid rgba(166,58,58,0.15);
     }
     .pay-bar-segment.middleman-seg {
-      background: rgba(220,38,38,0.15);
-      border: 1px solid rgba(220,38,38,0.25);
+      background: rgba(166,58,58,0.15);
+      border: 1px solid rgba(166,58,58,0.25);
     }
     .pay-bar-segment .seg-amount {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       font-weight: 800;
       font-size: 1.2rem;
       letter-spacing: -0.03em;
     }
-    .talent-seg .seg-amount { color: #fca5a5; }
-    .middleman-seg .seg-amount { color: #f87171; }
+    .talent-seg .seg-amount { color: #FF7455; }
+    .middleman-seg .seg-amount { color: #FF7455; }
     .pay-bar-segment .seg-label {
       font-size: 0.68rem;
       font-weight: 600;
@@ -492,7 +520,7 @@
       margin-top: 4px;
     }
     .pay-bar-segment .seg-pct {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--zinc-600);
@@ -519,7 +547,7 @@
       transition: all 0.35s var(--transition-spring);
     }
     .evidence-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-card);
     }
     .evidence-card.hot { border-left-color: var(--danger); }
@@ -565,7 +593,7 @@
     .receipts-callout {
       padding: 28px 36px;
       background: var(--danger-light);
-      border: 1px solid #fecaca;
+      border: 1px solid rgba(255, 116, 85, 0.22);
       border-radius: var(--radius);
       font-size: 0.92rem;
       color: var(--zinc-700);
@@ -578,8 +606,8 @@
     .mid-cta {
       padding: 28px 0;
       background: var(--accent-light);
-      border-top: 1px solid #a7f3d0;
-      border-bottom: 1px solid #a7f3d0;
+      border-top: 1px solid rgba(33, 151, 255, 0.22);
+      border-bottom: 1px solid rgba(33, 151, 255, 0.22);
     }
     .mid-cta-dark {
       background: var(--zinc-900);
@@ -651,9 +679,9 @@
       opacity: 0.85;
     }
     .talent-card.good-card {
-      border-color: #a7f3d0;
-      background: linear-gradient(180deg, var(--white) 0%, #f0fdf4 100%);
-      box-shadow: 0 20px 40px -15px rgba(5,150,105,0.08);
+      border-color: rgba(33, 151, 255, 0.22);
+      background: linear-gradient(180deg, var(--white) 0%, rgba(33, 151, 255, 0.08) 100%);
+      box-shadow: 0 20px 40px -15px rgba(33,151,255,0.08);
     }
     .talent-card h3 {
       font-size: 1.1rem;
@@ -670,7 +698,7 @@
       padding-bottom: 20px;
       border-bottom: 1px solid var(--zinc-200);
     }
-    .good-card .talent-card-sub { border-bottom-color: #a7f3d0; }
+    .good-card .talent-card-sub { border-bottom-color: rgba(33, 151, 255, 0.22); }
     .talent-item {
       display: flex;
       gap: 14px;
@@ -723,9 +751,9 @@
       box-shadow: var(--shadow-diffuse);
     }
     .model-card.sagan-card {
-      background: linear-gradient(180deg, var(--white) 0%, #f0fdf4 100%);
-      border-color: #a7f3d0;
-      box-shadow: 0 20px 40px -15px rgba(5,150,105,0.08);
+      background: linear-gradient(180deg, var(--white) 0%, rgba(33, 151, 255, 0.08) 100%);
+      border-color: rgba(33, 151, 255, 0.22);
+      box-shadow: 0 20px 40px -15px rgba(33,151,255,0.08);
     }
     .model-card h3 {
       font-size: 1.05rem;
@@ -748,7 +776,7 @@
     .ga-card .model-tag { background: var(--danger-light); color: var(--danger-dark); }
     .sagan-card .model-tag { background: var(--accent-light); color: var(--accent-dark); }
     .model-price {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.04em;
@@ -764,7 +792,7 @@
       border-bottom: 1px solid var(--zinc-200);
       line-height: 1.55;
     }
-    .sagan-card .model-price-note { border-bottom-color: #a7f3d0; }
+    .sagan-card .model-price-note { border-bottom-color: rgba(33, 151, 255, 0.22); }
     .model-item {
       display: flex;
       gap: 14px;
@@ -826,12 +854,12 @@
       width: 30%;
     }
     .comparison-table thead th:nth-child(2) {
-      background: #fef2f2;
+      background: rgba(255, 116, 85, 0.10);
       color: var(--zinc-600);
       width: 35%;
     }
     .comparison-table thead th:nth-child(3) {
-      background: #f0fdf4;
+      background: rgba(33, 151, 255, 0.08);
       color: var(--zinc-900);
       width: 35%;
     }
@@ -860,7 +888,7 @@
       transition: background 0.2s;
     }
     .comparison-table tbody tr:hover td { background: var(--zinc-50); }
-    .comparison-table tbody tr:hover td:nth-child(3) { background: #f0fdf4; }
+    .comparison-table tbody tr:hover td:nth-child(3) { background: rgba(33, 151, 255, 0.08); }
     .comparison-table tr:last-child td { border-bottom: none; }
     .comparison-table td:first-child {
       font-weight: 600;
@@ -894,10 +922,10 @@
       left: -10%;
       width: 600px;
       height: 600px;
-      background: radial-gradient(circle, rgba(5,150,105,0.08) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(33,151,255,0.08) 0%, transparent 70%);
       pointer-events: none;
     }
-    .calc-section .section-label { color: #6ee7b7; }
+    .calc-section .section-label { color: #2197FF; }
     .calc-section .section-title { color: var(--white); }
     .calc-section .section-subtitle { color: var(--zinc-400); }
     .calc-header { margin-bottom: 48px; }
@@ -933,13 +961,13 @@
       border-radius: var(--radius-sm);
       color: var(--white);
       font-size: 1.1rem;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       font-weight: 700;
       outline: none;
       transition: border-color 0.2s;
     }
     .calc-field input:focus, .calc-field select:focus {
-      border-color: rgba(110,231,183,0.4);
+      border-color: rgba(92,227,176,0.4);
     }
     .calc-field select option { background: var(--zinc-900); }
     .calc-divider {
@@ -958,12 +986,12 @@
       padding: 28px;
     }
     .calc-result-card.ga-calc {
-      background: rgba(220,38,38,0.06);
-      border: 1px solid rgba(220,38,38,0.12);
+      background: rgba(166,58,58,0.06);
+      border: 1px solid rgba(166,58,58,0.12);
     }
     .calc-result-card.sagan-calc {
-      background: rgba(5,150,105,0.06);
-      border: 1px solid rgba(5,150,105,0.15);
+      background: rgba(33,151,255,0.06);
+      border: 1px solid rgba(33,151,255,0.15);
     }
     .calc-result-label {
       font-size: 0.68rem;
@@ -972,10 +1000,10 @@
       letter-spacing: 0.06em;
       margin-bottom: 10px;
     }
-    .ga-calc .calc-result-label { color: #fca5a5; }
-    .sagan-calc .calc-result-label { color: #6ee7b7; }
+    .ga-calc .calc-result-label { color: #FF7455; }
+    .sagan-calc .calc-result-label { color: #2197FF; }
     .calc-result-amount {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.04em;
@@ -991,8 +1019,8 @@
     .calc-savings {
       text-align: center;
       padding: 28px;
-      background: rgba(5,150,105,0.06);
-      border: 1px solid rgba(5,150,105,0.15);
+      background: rgba(33,151,255,0.06);
+      border: 1px solid rgba(33,151,255,0.15);
       border-radius: var(--radius);
       margin-bottom: 20px;
     }
@@ -1001,15 +1029,15 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #6ee7b7;
+      color: #2197FF;
       margin-bottom: 6px;
     }
     .calc-savings-amount {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.03em;
-      color: #6ee7b7;
+      color: #2197FF;
     }
     .calc-savings-note {
       font-size: 0.8rem;
@@ -1019,14 +1047,14 @@
     .calc-talent-note {
       text-align: center;
       padding: 16px 24px;
-      background: rgba(220,38,38,0.06);
-      border: 1px solid rgba(220,38,38,0.12);
+      background: rgba(166,58,58,0.06);
+      border: 1px solid rgba(166,58,58,0.12);
       border-radius: var(--radius-sm);
       font-size: 0.82rem;
       color: var(--zinc-500);
       line-height: 1.55;
     }
-    .calc-talent-note strong { color: #fca5a5; }
+    .calc-talent-note strong { color: #FF7455; }
     .calc-cta-row {
       text-align: center;
       margin-top: 28px;
@@ -1037,7 +1065,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #6ee7b7;
+      background: #2197FF;
       color: var(--zinc-950);
       padding: 16px 36px;
       border-radius: 100px;
@@ -1049,8 +1077,8 @@
     }
     .calc-cta-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(110,231,183,0.25);
-      background: #a7f3d0;
+      box-shadow: 0 8px 24px rgba(92,227,176,0.25);
+      background: rgba(33, 151, 255, 0.22);
     }
     .calc-cta-btn:active { transform: scale(0.98); }
     .calc-cta-note {
@@ -1084,7 +1112,7 @@
       overflow: hidden;
       transition: all 0.35s var(--transition-spring);
     }
-    .win-card:hover { transform: translateY(-4px); }
+    .win-card:hover { transform: translateY(-2px); }
     .win-card::before {
       content: '';
       position: absolute;
@@ -1094,26 +1122,26 @@
       height: 3px;
     }
     .win-card.winner {
-      background: #f0fdf4;
-      border: 1px solid #a7f3d0;
+      background: rgba(33, 151, 255, 0.08);
+      border: 1px solid rgba(33, 151, 255, 0.22);
     }
-    .win-card.winner::before { background: linear-gradient(90deg, var(--accent), #34d399); }
-    .win-card.winner:hover { box-shadow: 0 12px 32px -8px rgba(5,150,105,0.15); }
+    .win-card.winner::before { background: linear-gradient(90deg, var(--accent), #2197FF); }
+    .win-card.winner:hover { box-shadow: 0 12px 32px -8px rgba(33,151,255,0.15); }
     .win-card.loser {
       background: var(--danger-light);
-      border: 1px solid #fecaca;
+      border: 1px solid rgba(255, 116, 85, 0.22);
     }
-    .win-card.loser::before { background: linear-gradient(90deg, var(--danger), #f87171); }
+    .win-card.loser::before { background: linear-gradient(90deg, var(--danger), #FF7455); }
     .win-card-number {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
       font-size: 2.4rem;
       font-weight: 800;
       line-height: 1;
       margin-bottom: 16px;
       letter-spacing: -0.05em;
     }
-    .win-card.winner .win-card-number { color: rgba(5,150,105,0.15); }
-    .win-card.loser .win-card-number { color: rgba(220,38,38,0.15); }
+    .win-card.winner .win-card-number { color: rgba(33,151,255,0.15); }
+    .win-card.loser .win-card-number { color: rgba(166,58,58,0.15); }
     .win-card-label {
       font-size: 0.6rem;
       font-weight: 700;
@@ -1253,7 +1281,7 @@
     }
     .wall-card:hover {
       box-shadow: var(--shadow-elevated);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
     .wall-card.tweet-card { padding: 0; }
     .wall-card.tweet-card .twitter-tweet { margin: 0 !important; }
@@ -1330,18 +1358,18 @@
       right: -10%;
       width: 600px;
       height: 600px;
-      background: radial-gradient(circle, rgba(5,150,105,0.1) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(33,151,255,0.1) 0%, transparent 70%);
       pointer-events: none;
     }
     .final-cta h2 {
       font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 900;
+      font-weight: 700;
       letter-spacing: -0.045em;
       line-height: 1.1;
       margin-bottom: 20px;
       color: var(--white);
     }
-    .final-cta h2 .highlight { color: #6ee7b7; }
+    .final-cta h2 .highlight { color: #2197FF; }
     .final-cta p {
       color: var(--zinc-400);
       font-size: 1.05rem;
@@ -1398,7 +1426,7 @@
     .sticky-cta-btn {
       display: block;
       text-align: center;
-      background: #6ee7b7;
+      background: #2197FF;
       color: var(--zinc-950);
       padding: 14px 24px;
       border-radius: 100px;
@@ -1464,6 +1492,139 @@
       .wins-grid { grid-template-columns: 1fr; }
       .hero-actions { flex-direction: column; align-items: flex-start; }
     }
+
+    /* ── RATINGS BAR ── */
+    .ratings-bar {
+      padding: 44px 24px;
+      background: linear-gradient(180deg, #F5F3F0 0%, #FFFFFF 100%);
+      border-top: 1px solid rgba(9, 58, 62, 0.08);
+      border-bottom: 1px solid rgba(9, 58, 62, 0.08);
+    }
+    .ratings-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .rating-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(9, 58, 62, 0.10);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: #093A3E;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      min-height: 140px;
+    }
+    a.rating-card { cursor: pointer; }
+    a.rating-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(9, 58, 62, 0.08);
+      border-color: rgba(9, 58, 62, 0.20);
+    }
+    .rating-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+    .rating-mark svg { display: block; }
+    .rating-mark--g2 {
+      color: #FF492C;
+      font-size: 1.15rem;
+    }
+    .rating-mark--g2 svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .rating-mark--clutch {
+      color: #17313B;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+    .rating-mark--clutch .clutch-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #E62415;
+      display: inline-block;
+      margin-left: 1px;
+      align-self: flex-end;
+      margin-bottom: 4px;
+    }
+    .rating-mark--award {
+      color: #093A3E;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .rating-body {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .rating-score {
+      font-family: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: #093A3E;
+      line-height: 1;
+    }
+    .rating-score small {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(9, 58, 62, 0.55);
+      letter-spacing: 0;
+    }
+    .rating-meta {
+      font-size: 0.78rem;
+      color: rgba(9, 58, 62, 0.62);
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+    }
+    .rating-stars {
+      color: #F5B800;
+      font-size: 0.86rem;
+      letter-spacing: 2px;
+    }
+    .rating-card--featured {
+      background: #F5B800;
+      border-color: rgba(9, 58, 62, 0.15);
+      color: #093A3E;
+      position: relative;
+      overflow: hidden;
+    }
+    .rating-card--featured::after {
+      content: '';
+      position: absolute;
+      top: -44px; right: -44px;
+      width: 128px; height: 128px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+    .rating-card--featured > * { position: relative; z-index: 1; }
+    .rating-card--featured .rating-mark--award { color: #093A3E; }
+    .rating-card--featured .rating-score {
+      color: #093A3E;
+      font-size: 2.9rem;
+    }
+    .rating-card--featured .rating-meta {
+      color: rgba(9, 58, 62, 0.78);
+      font-weight: 600;
+    }
+    @media (max-width: 760px) {
+      .ratings-inner { grid-template-columns: 1fr; gap: 12px; }
+      .rating-card { padding: 18px 20px; min-height: auto; }
+      .rating-score { font-size: 1.75rem; }
+      .rating-card--featured .rating-score { font-size: 2.25rem; }
+    }
   </style>
 </head>
 <body>
@@ -1509,6 +1670,40 @@
         <div class="hero-stat-desc">Direct hire. Every dollar of salary goes to your team member.</div>
         <div class="hero-stat-bar"><div class="hero-stat-bar-fill" style="width:100%"></div></div>
       </div>
+    </div>
+  </section>
+
+  <!-- RATINGS BAR -->
+  <section class="ratings-bar" aria-label="Customer ratings and awards">
+    <div class="ratings-inner">
+      <div class="rating-card">
+        <div class="rating-mark rating-mark--g2" aria-hidden="true">
+          <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#FF492C" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm.122 5.143c.45 0 .9.044 1.342.132l-1.342 2.806C9.962 8.08 8.203 9.84 8.203 12s1.76 3.92 3.92 3.92c.937 0 1.844-.338 2.553-.951l1.483 2.572A6.856 6.856 0 0 1 5.266 12a6.856 6.856 0 0 1 6.856-6.856Zm3.498.49a1.262 1.262 0 0 1 .026 0c.427 0 .792.113 1.101.34.31.229.466.546.466.946 0 .639-.36 1.03-1.035 1.376l-.377.191c-.403.204-.602.385-.657.706h2.05v.85h-3.101v-.144c0-.526.103-.96.314-1.306.211-.345.576-.65 1.102-.917l.242-.117c.427-.216.538-.401.538-.625 0-.266-.228-.458-.6-.458-.44 0-.773.228-1.004.694l-.592-.595c.13-.279.338-.502.619-.675a1.7 1.7 0 0 1 .908-.266Zm-2.094 5.388h3.394l1.697 2.937-1.697 2.94-1.697-2.94H11.83l1.696-2.937Z"/></svg>
+          <span>G2</span>
+        </div>
+        <div class="rating-body">
+          <span class="rating-score">4.9<small>/5</small></span>
+          <span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        </div>
+        <div class="rating-meta">Category leader &middot; Verified reviews</div>
+      </div>
+      <a href="https://clutch.co/profile/sagan-passport" target="_blank" rel="noopener" class="rating-card">
+        <div class="rating-mark rating-mark--clutch" aria-hidden="true">
+          <span>Clutch</span><span class="clutch-dot"></span>
+        </div>
+        <div class="rating-body">
+          <span class="rating-score">4.8<small>/5</small></span>
+          <span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        </div>
+        <div class="rating-meta">45 verified client reviews</div>
+      </a>
+      <a href="https://clutch.co/profile/sagan-passport" target="_blank" rel="noopener" class="rating-card rating-card--featured">
+        <div class="rating-mark rating-mark--award" aria-hidden="true">Clutch 100 &middot; 2025</div>
+        <div class="rating-body">
+          <span class="rating-score">#20</span>
+        </div>
+        <div class="rating-meta">Fastest-growing companies, globally</div>
+      </a>
     </div>
   </section>
 
